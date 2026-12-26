@@ -1,0 +1,13 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "filesystem": {
+      "policy": {
+        "mode": "workspace_write"
+      },
+      "denyRead": [],
+      "denyWrite": []
+    },
+    "localAccess": "restricted"
+  }
+}

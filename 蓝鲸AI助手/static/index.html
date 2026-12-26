@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>蓝鲸 · 智能桌面 AI助手</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header class="header">
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 32 32" fill="none"><path d="M4 16c1-6 7-9 13-6 4 2 5 6 9 4l2-3c1 5-1 11-6 12-10 4-20-1-18-7Z" fill="currentColor"/><circle cx="10" cy="16" r="1.2" fill="#fff"/><path d="M14 6q2-3 4 0M15 7q-4-4-6-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><div><strong>AI 助手</strong></div></div>
+  <div class="course-live"><span id="courseTitle">智能桌面</span></div>
+  <div class="mode-switch" role="group" aria-label="工作模式"><button id="defenseMode" aria-pressed="true">语音聊天</button><button id="computerMode" aria-pressed="false">电脑助手</button></div><div class="header-actions"><button class="ghost" id="transcriptBtn" title="显示或隐藏文字区" aria-expanded="true" aria-controls="conversation" aria-label="文字区"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 4v16M6 9h5m-5 4h5"/></svg><span>文字区</span></button>
+    <button class="ghost" id="historyBtn" title="查看问答记录" aria-label="记录"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 3 6.7M3 5v7h7M12 7v5l3 2"/></svg><span>记录</span></button>
+    <button class="ghost" id="settingsBtn" title="模型与语音设置" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M10 2h4l.7 3 2 .9 2.7-1.6 2 3.5-2 2.2.1 2.4 2 2.2-2 3.5-2.8-1.5-2 .9-.7 3h-4l-.7-3-2-.9-2.7 1.5-2-3.5 2-2.2-.1-2.4-2-2.2 2-3.5 2.8 1.6 2-.9z"/><circle cx="12" cy="11.8" r="3.1"/></svg><span>设置</span></button>
+    <button class="ghost" id="fullBtn" title="投屏全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6m-6 12h6v-6M9 21H3v-6"/></svg><span>全屏</span></button>
+  </div>
+</header>
+
+<main id="workspace" class="workspace" data-panel="open">
+  <section class="stage" aria-label="数字人通话画面">
+    <div class="avatar-area" id="avatarArea" data-state="idle">
+      <div class="halo"></div><div class="avatar-shadow"></div>
+      <div class="pet-stack">
+        <video id="pet-idle" src="/static/pet/idle.webm" muted loop playsinline preload="auto" class="pet active"></video>
+        <video id="pet-listening" src="/static/pet/listening.webm" muted loop playsinline preload="auto" class="pet"></video>
+        <video id="pet-thinking" src="/static/pet/thinking.webm" muted loop playsinline preload="auto" class="pet"></video>
+        <video id="pet-speaking" src="/static/pet/speaking.webm" muted loop playsinline preload="auto" class="pet"></video>
+        <video id="pet-greeting" src="/static/pet/greeting.webm" muted loop playsinline preload="auto" class="pet"></video>
+      </div>
+
+    </div>
+    <div class="stage-caption">
+      <h1>蓝鲸</h1>
+      <div class="state-sign" aria-live="polite"><span class="state-dot"></span><span id="stateText">未接通</span></div>
+      <div id="callInfo" class="call-info" hidden></div><div id="wave" class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="caption-wrap"><p id="liveCaption" aria-live="off" hidden></p></div>
+    <div id="error" role="status" class="error stage-error"></div>
+  </section>
+
+  <aside id="conversation" class="conversation" aria-label="通话记录">
+    <div class="panel-heading"><div><span>对话记录</span></div><button id="closePanel" class="icon-btn" aria-label="关闭对话区"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+
+    <section id="agentArea" class="agent-area" hidden aria-label="电脑任务">
+      <div class="agent-controls"><select id="agentSpace" aria-label="工作目录"></select><select id="agentBackend" aria-label="后台智能体"></select></div>
+      <div id="agentDraft" class="agent-draft" hidden>
+        <div id="agentHeading" class="agent-heading">确认电脑任务</div><textarea id="agentPrompt" rows="2" aria-label="待确认任务内容"></textarea><div id="followupOptions" class="followup-options" hidden><label>协作方式<select id="followupAction"><option value="append">本轮结束后追加</option><option value="redirect">立即停止旧轮次并调整</option></select></label><p id="followupHint"></p></div>
+        <label class="agent-permission">权限<select id="agentPermission"><option value="read-only">仅查看（推荐）</option><option value="workspace-write">在选定目录修改文件</option></select></label>
+        <p id="agentPath" class="agent-path"></p><p id="agentBackendNote" class="agent-path"></p><p class="agent-consent">点击确认后，后台智能体可能将任务所需文件内容发送至选定模型服务。请确认目录与权限。</p>
+        <div class="agent-approve"><button id="draftReject" class="secondary">取消</button><button id="draftApprove" class="answer-btn">确认并执行</button></div>
+      </div>
+      <div id="agentJobs" class="agent-jobs"><p class="agent-empty">请直接说出要电脑执行的任务。</p></div>
+    </section>
+
+    <div id="chatLog" class="chat-log" aria-live="polite"><div id="chatEmpty" class="chat-empty">通话记录会自动显示在这里</div></div>
+    <div class="chat-compose"><button id="desktopTools" title="桌面工具" aria-label="桌面工具" type="button"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 3h7v2M12 12v5m-2.5-2.5h5"/></svg></button><textarea id="question" rows="1" placeholder="也可以输入文字…" aria-label="文字提问"></textarea><button id="sendBtn" title="发送文字" aria-label="发送文字" disabled><svg viewBox="0 0 24 24"><path d="m12 19 0-14m-6 6 6-6 6 6"/></svg></button></div>
+  </aside>
+</main>
+<footer class="call-footer" aria-label="通话控制">
+  <div class="call-controls phone-controls">
+    <button id="dialBtn" class="phone-button dial" disabled><span class="phone-icon"><svg viewBox="0 0 24 24"><path d="M7 3 4 5c-2 2 1 8 5 12s10 7 12 5l2-3-5-4-2 2c-4-2-7-5-9-9l2-2-2-3Z" transform="translate(0 -1) scale(.95)"/></svg></span><span>开始打电话</span></button>
+    <button id="hangBtn" class="phone-button hang" disabled><span class="phone-icon"><svg viewBox="0 0 24 24"><path d="M3 13c3-4 15-4 18 0l1 4-6 1-1-4H9l-1 4-6-1Z"/></svg></span><span>挂断电话</span></button>
+  </div>
+</footer>
+<dialog id="settingsDialog" class="dialog">
+  <form id="settingsForm" method="dialog">
+    <div class="dialog-header"><div><h2>模型与语音设置</h2><p><span id="modelBadge">正在连接本机服务</span> · <span id="knowledgeCount">通用语音助手</span> <span id="version"></span></p></div><button class="icon-btn" type="button" data-close="settingsDialog" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="setting-body">
+      <div class="setting-row"><h3>回答模型</h3><button type="button" class="secondary" id="ccSwitchBtn">从 CC Switch 接入 MiniMax</button></div><div id="providerList" class="provider-list"></div>
+      <div id="llmFields"><label>API 地址<input name="base" type="url" placeholder="https://api.example.com/v1"></label><label>模型 ID<input name="model" placeholder="填写提供商中的模型 ID"></label><label>API Key<input name="key" type="password" autocomplete="off" placeholder="仅保存在本次服务进程内存中"></label><label class="check"><input type="checkbox" name="clear_key"> 清除当前密钥</label></div>
+      <p class="setting-tip">离线模式只提供基础提示。接入在线模型后，必要的当前对话文本会发给该服务商；请勿输入敏感信息。也支持 LM Studio 本地模型服务。</p>
+      <h3>语音输出</h3><label>配音方式<select name="tts"><option value="local">本机 macOS 语音（离线）</option><option value="minimax">MiniMax 语音（API）</option></select></label>
+      <div id="localFields"><label>本机中文音色<select name="localVoice"><option>Tingting</option><option>Grandma (中文（中国大陆）)</option><option>Eddy (中文（中国大陆）)</option><option>Flo (中文（中国大陆）)</option></select></label></div>
+      <div id="ttsFields"><label>语音 API 地址<input name="ttsEndpoint" type="url"></label><label>语音模型<input name="ttsModel"></label><label>音色 ID<input name="voice"></label><label>MiniMax API Key<input name="ttsKey" type="password" autocomplete="off"></label><label class="check"><input type="checkbox" name="clear_ttsKey"> 清除语音密钥</label></div>
+      <label class="speed-label">语速 <span id="speedVal">1.0</span><input name="speed" type="range" min=".7" max="1.3" step=".05" value="1.0"></label>
+      <h3>语音识别</h3><p class="setting-tip">录音前请告知提问者。麦克风仅在录音时开启，音频在本机转写，不留存。</p><p id="asrStatus" class="setting-tip">正在检测本地模型</p>
+      <p id="settingsStatus" role="status" class="error"></p>
+    </div>
+    <footer class="dialog-footer"><button type="button" class="secondary" id="verifyBtn">测试模型连接</button><button type="button" class="secondary" id="voiceTestBtn">试听语音</button><button type="button" class="answer-btn" id="saveSettings">应用设置</button></footer>
+  </form>
+</dialog>
+<dialog id="examplesDialog" class="dialog small"><div class="dialog-header"><div><h2>试一个问题</h2><p>从通用对话开始演练</p></div><button class="icon-btn" data-close="examplesDialog" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="exampleList" class="listing"></div></dialog>
+<dialog id="historyDialog" class="dialog small"><div class="dialog-header"><div><h2>本场问答记录</h2><p>仅保留在当前页面，刷新即清空</p></div><button class="icon-btn" data-close="historyDialog" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="historyList" class="listing"></div><footer class="dialog-footer"><button id="exportBtn" class="secondary">导出本场文字记录</button></footer></dialog>
+<dialog id="desktopDialog" aria-labelledby="desktopTitle">
+  <header><strong id="desktopTitle">桌面工具</strong><button id="desktopHang" hidden>挂断电话</button><button id="desktopClose" aria-label="关闭桌面工具">×</button></header>
+  <nav id="desktopActions" aria-label="选择桌面操作">
+    <button data-tool="organize">整理桌面</button><button data-tool="list">查看文件</button><button data-tool="undo">撤销整理</button>
+  </nav>
+  <div id="desktopSummary" role="status"></div>
+  <div id="desktopFiles"></div>
+  <footer><button id="desktopSelect" hidden>全选</button><button id="desktopApply" hidden>确认移动</button></footer>
+</dialog>
+<audio id="voicePlayer" preload="none"></audio>
+<script src="/static/desktop.js"></script>
+<script src="/static/app.js"></script>
+</body></html>

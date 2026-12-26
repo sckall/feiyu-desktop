@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key><string>桌面日报</string>
+    <key>CFBundleDisplayName</key><string>肥鱼桌面</string>
+    <key>CFBundleIdentifier</key><string>io.github.sckall.feiyu-desktop</string>
+    <key>CFBundleExecutable</key><string>桌面日报</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSUIElement</key><true/>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSMicrophoneUsageDescription</key><string>仅在你主动接通蓝鲸语音时使用麦克风，在本机转写。</string>
+    <key>NSAppleEventsUsageDescription</key><string>需要控制「访达」，才能把拖动的桌面图标自动对齐吸附到壁纸分区。</string>
+</dict>
+</plist>
